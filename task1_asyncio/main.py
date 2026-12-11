@@ -1,11 +1,19 @@
-task1_asyncio/fetcher.py
-task1_asyncio/test_async.py
-task1_asyncio/DESIGN.md
-task2_sqlalchemy/models.py
-task2_sqlalchemy/db.py
-task2_sqlalchemy/seed.py
-task2_sqlalchemy/migrate.py
-task2_sqlalchemy/test_orm.py
-task2_sqlalchemy/DESIGN.md
-SECURITY.md
-TRADEOFFS.md
+import asyncio
+import time
+from fetcher import fetch_all_products
+
+TOTAL_PRODUCTS = 15000
+
+async def main():
+    print(f"Fetching {TOTAL_PRODUCTS} products...")
+    start = time.time()
+    
+    products = await fetch_all_products(TOTAL_PRODUCTS)
+    
+    end = time.time()
+    print(f"Fetched: {len(products)} products")
+    print(f"Time Taken: {end - start:.2f} seconds")
+    print(f"Sample: {products[0]}")
+
+if __name__ == "__main__":
+    asyncio.run(main())
